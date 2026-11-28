@@ -71,6 +71,9 @@ function doPost(e) {
       case 'photo':
         verifierJeton(d.jeton);
         return repondre(enregistrerPhoto(d));
+      case 'changer_code':
+        verifierJeton(d.jeton);
+        return repondre(changerCode(d.nouveau));
       default:
         return repondre({ ok: false, erreur: 'Action inconnue.' });
     }
@@ -126,8 +129,30 @@ function genererJeton() {
   return s;
 }
 
+// Les codes de 16 signes créés automatiquement s'affichent par groupes de 4 ;
+// un code choisi par le manager s'affiche tel quel (en majuscules).
 function jetonLisible(j) {
-  return j.match(/.{1,4}/g).join('-');
+  j = String(j || '');
+  return j.length === 16 ? j.match(/.{4}/g).join('-') : j;
+}
+
+// Changement du code manager depuis l'Espace manager (le jeton actuel est déjà vérifié).
+// Le code n'est jamais écrit dans un fichier ni dans un journal.
+function changerCode(nouveau) {
+  var brut = String(nouveau === null || nouveau === undefined ? '' : nouveau).trim();
+  if (/[^A-Za-z0-9 \-]/.test(brut)) throw Erreur('Utilisez seulement des lettres sans accent et des chiffres.');
+  var code = normaliserJeton(brut);
+  if (code.length < 8) throw Erreur('Le nouveau code doit faire au moins 8 caractères.');
+  if (code.length > 40) throw Erreur('Le nouveau code est trop long (40 caractères maximum).');
+  if (!/[A-Z]/.test(code) || !/[0-9]/.test(code)) throw Erreur('Le nouveau code doit contenir au moins une lettre et un chiffre.');
+  var verrou = LockService.getScriptLock();
+  verrou.waitLock(20000);
+  try {
+    PropertiesService.getScriptProperties().setProperty('JETON_MANAGER', code);
+  } finally {
+    verrou.releaseLock();
+  }
+  return { ok: true };
 }
 
 /* ======================= Commandes ======================= */
@@ -353,10 +378,10 @@ function ligneVersArticle(r) {
   if (fs !== null && isNaN(fs)) fs = null;
   return {
     id: String(r[0]).trim(),
-    c: String(r[1] || '').trim() || CATS[0],
-    n: String(r[2]).trim(),
+    c: nfc(String(r[1] || '').trim()) || CATS[0],
+    n: nfc(String(r[2]).trim()),
     p: arrondi(Number(r[3]) || 0),
-    d: String(r[4] || '').trim(),
+    d: nfc(String(r[4] || '').trim()),
     img: String(r[5] || '').trim(),
     off: vrai(r[6]),
     g: String(r[7] || '').trim(),
@@ -612,7 +637,12 @@ function vrai(x) { return x === true || /^(true|vrai|oui|x|1)$/i.test(String(x).
 function h(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 function texte(s, max) {
-  return String(s === null || s === undefined ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+  return nfc(String(s === null || s === undefined ? '' : s)).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+}
+
+// Regroupe les accents détachés (ex. « chuố i ») en un seul caractère.
+function nfc(s) {
+  try { return String(s).normalize('NFC'); } catch (e) { return String(s); }
 }
 
 // Empêche qu’un texte saisi par un client soit lu comme une formule par Google Sheets.

@@ -9,8 +9,9 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#4cc272;--gd:#3aa95d;--bg:#10151f;--card:#18202e;--ink:#f1ede0;--mut:#a3adbf;--line:#2a3447;--warn:#ff8a80}}
 :root[data-theme="dark"]{--g:#4cc272;--gd:#3aa95d;--bg:#10151f;--card:#18202e;--ink:#f1ede0;--mut:#a3adbf;--line:#2a3447;--warn:#ff8a80}
+@font-face{font-family:"SamViet";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Noto Serif"),local("NotoSerif-Regular"),local("DejaVu Serif");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0323,U+1EA0-1EF9}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "SamViet",Georgia,"Times New Roman",serif}
 header{background:var(--g);color:#fff;padding:12px 16px;text-align:center}
 header h1{margin:0;font-size:clamp(1.4rem,5vw,2rem);letter-spacing:.04em}header p{margin:6px 0 0;opacity:.95}
 main{max-width:980px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:1fr}
@@ -93,10 +94,10 @@ details{margin:6px 0}summary{cursor:pointer;padding:4px 0}summary button{margin-
 
 <main id="owner" hidden><section style="grid-column:1/-1;min-width:0">
 <h2>Espace manager</h2>
-<div id="pin"><label for="pc">Code manager</label><input id="pc" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" style="max-width:260px"> <button id="pg">Valider</button><div class="err" id="pe"></div></div>
+<div id="pin"><label for="pc">Code manager</label><input id="pc" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Votre code manager" style="max-width:260px"> <button id="pg">Valider</button><div class="err" id="pe"></div></div>
 <div id="mgr" hidden>
 <p style="text-align:right;margin:0"><button class="o" id="logout" style="padding:5px 14px;font-size:.9rem">Se déconnecter</button></p>
-<div class="mt"><button id="mTabC">Commandes</button><button class="o" id="mTabM">Menu</button><button class="o" id="mTabK" hidden>Marketing</button></div>
+<div class="mt"><button id="mTabC">Commandes</button><button class="o" id="mTabM">Menu</button><button class="o" id="mTabK">Code</button></div>
 <div id="vC">
 <h2>Commandes d’aujourd’hui</h2>
 <div class="err" id="omsg"></div>
@@ -113,27 +114,16 @@ details{margin:6px 0}summary{cursor:pointer;padding:4px 0}summary button{margin-
 <small>Les modifications sont visibles par les clients dès que vous cliquez sur « Mettre à jour ». Une copie de la carte précédente est gardée dans l’onglet « Menu (sauvegarde) » de la feuille Google Sheets.</small>
 </div>
 <div id="vK" hidden>
-<h2>Marketing</h2>
-<div id="kmsg" class="err" style="color:var(--g);min-height:1.2em"></div>
-<div class="panel" style="position:static;margin-bottom:14px"><h3 style="margin:0 0 6px">1. Idées de thèmes</h3>
-<label for="k1n">Niche ou sujet de la publicité</label><input id="k1n" placeholder="ex. bánh mì du midi, plats végétariens, formules étudiants">
-<label for="k1c">Nombre de thèmes</label><input id="k1c" type="number" min="1" max="20" value="5" style="max-width:120px">
-<p><button id="k1g">Générer les thèmes</button></p><div id="k1o"></div></div>
-<div class="panel" style="position:static;margin-bottom:14px"><h3 style="margin:0 0 6px">2. Scénario</h3>
-<label for="k2t">Thème</label><input id="k2t" placeholder="Choisissez un thème ci-dessus ou écrivez le vôtre">
-<label for="k2d">Durée du scénario (minutes)</label><input id="k2d" type="number" min="0.25" max="30" step="0.25" value="1" style="max-width:120px">
-<p><button id="k2g">Écrire le scénario</button> <button class="o" data-cps="1">Copier</button></p>
-<textarea id="k2s" rows="10" style="width:100%" placeholder="Le scénario apparaît ici"></textarea></div>
-<div class="panel" style="position:static;margin-bottom:14px"><h3 style="margin:0 0 6px">3. Prompts d’images (une par scène)</h3>
-<p><button class="o" id="k3u">Utiliser le scénario de l’étape 2</button></p>
-<textarea id="k3s" rows="6" style="width:100%" placeholder="Collez ou chargez le scénario"></textarea>
-<label for="k3st">Style visuel (facultatif)</label><input id="k3st" placeholder="ex. photo réaliste, lumière naturelle, couleurs chaudes">
-<label for="k3l">Langue des prompts</label><select id="k3l" style="max-width:200px"><option>Français</option><option>English</option></select>
-<p><button id="k3g">Générer les prompts d’images</button></p><div id="k3o"></div></div>
-<div class="panel" style="position:static;margin-bottom:14px"><h3 style="margin:0 0 6px">4. Prompts vidéo (Grok)</h3>
-<small>Cochez les scènes à animer à l’étape 3. Dans Grok, importez l’image choisie, collez le prompt vidéo et réglez la durée.</small>
-<label for="k4d">Durée de chaque vidéo (secondes)</label><input id="k4d" type="number" min="1" max="60" value="6" style="max-width:120px">
-<p><button id="k4g">Générer les prompts vidéo</button></p><div id="k4o"></div></div>
+<h2>Changer le code manager</h2>
+<div class="panel" style="position:static;max-width:460px">
+<small style="display:block;color:var(--mut)">8 caractères minimum, avec des lettres (sans accent) et des chiffres. Majuscules et minuscules sont acceptées indifféremment.</small>
+<label for="nc1">Nouveau code</label><input id="nc1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+<label for="nc2">Retapez le nouveau code</label><input id="nc2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+<label class="chk" style="margin-top:8px"><input type="checkbox" id="ncv"> Afficher le code</label>
+<p><button id="ncs" style="width:100%;margin-top:6px">Enregistrer le nouveau code</button></p>
+<div class="err" id="ncm"></div>
+<small style="display:block;margin-top:10px;color:var(--mut)">Code oublié ? Ouvrez la feuille Google « Chez Sam – Commandes », menu « Chez Sam » &gt; « Afficher le code manager ».</small>
+</div>
 </div>
 </div></section></main>
 
@@ -153,7 +143,8 @@ var MENU=[{"c":"Formules bánh mì","d":"","id":"m02","img":"","n":"Bánh mì + 
 var cart={},isMgr=false;
 var $=function(i){return document.getElementById(i)};
 var eur=function(n){return (Number(n)||0).toFixed(2).replace(".",",")+" €"};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nfc(s){s=String(s==null?"":s);try{return s.normalize("NFC")}catch(e){return s}}
+function esc(s){return nfc(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 
 /* ---------- Échanges avec le serveur (Google Apps Script) ---------- */
@@ -261,22 +252,26 @@ $("go").onclick=async function(){
 };
 
 /* ---------- Espace manager ---------- */
-var JETON=lsGet("chezsam_jeton"),ORDERS=[],PENDING={},TIMER=null,CHARGE=false;
+// LOCAL : statuts changés sur cet appareil. {s: statut, ok: heure de confirmation par le serveur (0 = en attente)}
+var JETON=lsGet("chezsam_jeton"),ORDERS=[],LOCAL={},TIMER=null,CHARGE=false;
 function arreterTimer(){if(TIMER){clearInterval(TIMER);TIMER=null}}
 function montrerPin(msg){isMgr=false;arreterTimer();$("pin").hidden=false;$("mgr").hidden=true;$("pc").value="";$("pe").textContent=msg||""}
-function deconnecter(msg){JETON="";lsSet("chezsam_jeton","");ORDERS=[];renderAll();montrerPin(msg)}
+function deconnecter(msg){JETON="";lsSet("chezsam_jeton","");ORDERS=[];LOCAL={};renderAll();montrerPin(msg)}
 function entrerMgr(){
  isMgr=true;$("pin").hidden=true;$("mgr").hidden=false;$("pe").textContent="";
  $("dl").hidden=false;$("edwrap").hidden=false;DRAFT=clone(MENU);renderEditor();mTab("C");
  chargerCommandes();arreterTimer();TIMER=setInterval(chargerCommandes,30000);
 }
 function ouvrirMgr(){if(JETON)entrerMgr();else montrerPin("")}
-function quitterMgr(){isMgr=false;arreterTimer();$("pin").hidden=false;$("mgr").hidden=true;$("pc").value=""}
+function quitterMgr(){isMgr=false;arreterTimer();$("pin").hidden=false;$("mgr").hidden=true;$("pc").value="";$("nc1").value="";$("nc2").value="";ncm("")}
 function omsg(t){$("omsg").textContent=t||""}
 async function chargerCommandes(){
- if(!JETON||CHARGE||document.hidden)return;CHARGE=true;
+ if(!JETON||CHARGE||document.hidden)return;CHARGE=true;var debut=Date.now();
  try{var r=await apiPost({action:"commandes",jeton:JETON});
-  if(r.ok){ORDERS=r.commandes||[];Object.keys(PENDING).forEach(function(k){setStatut(k,PENDING[k])});renderAll();omsg("")}
+  if(r.ok){ORDERS=r.commandes||[];
+   // Garde le statut choisi ici tant que la feuille lue n’en tient peut-être pas compte (lecture commencée avant la confirmation).
+   Object.keys(LOCAL).forEach(function(k){var x=LOCAL[k];if(!x.ok||x.ok>=debut)setStatut(k,x.s);else delete LOCAL[k]});
+   renderAll();omsg("")}
   else if(r.code==="jeton")deconnecter("Code manager refusé. Saisissez-le à nouveau.");
   else omsg(r.erreur||"Les commandes n’ont pas pu être chargées.");
  }catch(x){omsg(API_URL?"Connexion au serveur impossible. Nouvel essai dans 30 secondes.":"Le site n’est pas encore relié au serveur.")}
@@ -296,6 +291,9 @@ $("pc").addEventListener("keydown",function(e){if(e.key==="Enter")$("pg").click(
 $("logout").onclick=function(){deconnecter("Vous êtes déconnecté.")};
 $("pdate").value=new Date().toLocaleDateString("sv-SE");
 function rowsFor(day){return (window._rows||[]).filter(function(o){return dayKey(o)===day}).sort(function(a,b){return a.created>b.created?1:-1})}
+// « Chè chuối » -> « Chè chuôi » : garde l’accent le plus proche que la police du PDF sait écrire.
+function pdfTxt(t){return Array.from(nfc(t)).map(function(ch){if(ch.charCodeAt(0)<256||/[€–—’‘“”…·•]/.test(ch))return ch;if(ch==="đ")return "d";if(ch==="Đ")return "D";
+ var d=Array.from(ch.normalize("NFD"));while(d.length>1){var x=d.join("").normalize("NFC");if(x.length===1&&x.charCodeAt(0)<256)return x;d.pop()}return d[0]&&d[0].charCodeAt(0)<256?d[0]:"?"}).join("")}
 async function pdfFor(day){
  var R=rowsFor(day);if(!R.length){$("pmsg").textContent="Aucune commande à cette date.";return}
  try{var J=window.jspdf.jsPDF,doc=new J({orientation:"landscape",unit:"mm",format:"a4"}),d=day.split("-").reverse().join("/");
@@ -303,7 +301,7 @@ async function pdfFor(day){
  var X=[14,58,96,128,160,222],W=[22,18,16,18,36,12],H=["Nom","N° commande","Téléphone","Commande à","Retrait","Statut"],y=32;
  var head=function(){doc.setFontSize(10);doc.setFont(undefined,"bold");H.forEach(function(t,i){doc.text(t,X[i],y)});doc.setFont(undefined,"normal");doc.line(14,y+2,283,y+2);y+=8};
  head();
- R.forEach(function(o){if(y>190){doc.addPage();y=16;head()}[o.name,o.num||"",o.tel,hhmm(o),o.slot,o.status].forEach(function(t,i){doc.text(String(t).slice(0,W[i]),X[i],y)});y+=7});
+ R.forEach(function(o){if(y>190){doc.addPage();y=16;head()}[o.name,o.num||"",o.tel,hhmm(o),o.slot,o.status].forEach(function(t,i){doc.text(pdfTxt(t).slice(0,W[i]),X[i],y)});y+=7});
  telecharger("commandes-chez-sam-"+day+".pdf",new Blob([doc.output("arraybuffer")],{type:"application/pdf"}));$("pmsg").textContent="";
  }catch(e){$("pmsg").textContent="Le PDF n’a pas pu être créé."}
 }
@@ -343,12 +341,38 @@ document.addEventListener("click",async function(e){var t=e.target,k=t.getAttrib
  if(p){e.preventDefault();pdfFor(p)}
  if(!k||!JETON)return;
  var o=ORDERS.find(function(x){return x.num===k}),to=t.getAttribute("data-to");if(!o||o.status===to)return;
- var avant=o.status;PENDING[k]=to;setStatut(k,to);renderAll();omsg("");
- try{var r=await apiPost({action:"statut",jeton:JETON,num:k,statut:to});if(!r.ok)throw r}
- catch(x){setStatut(k,avant);renderAll();omsg((x&&x.erreur)||"Le statut n’a pas pu être enregistré. Réessayez.");if(x&&x.code==="jeton")deconnecter("Code manager refusé. Saisissez-le à nouveau.")}
- finally{if(PENDING[k]===to)delete PENDING[k]}
+ var avant=o.status,marque={s:to,ok:0};LOCAL[k]=marque;setStatut(k,to);renderAll();omsg("");
+ try{var r=await apiPost({action:"statut",jeton:JETON,num:k,statut:to});if(!r.ok)throw r;marque.ok=Date.now()}
+ catch(x){if(LOCAL[k]===marque){delete LOCAL[k];setStatut(k,avant);renderAll()}omsg((x&&x.erreur)||"Le statut n’a pas pu être enregistré. Réessayez.");if(x&&x.code==="jeton")deconnecter("Code manager refusé. Saisissez-le à nouveau.")}
 });
-$("mTabC").onclick=function(){mTab("C")};$("mTabM").onclick=function(){mTab("M")};
+$("mTabC").onclick=function(){mTab("C")};$("mTabM").onclick=function(){mTab("M")};$("mTabK").onclick=function(){mTab("K")};
+
+/* ---------- Changer le code manager ---------- */
+function verifCode(c){c=String(c||"").trim();
+ if(/[^A-Za-z0-9 -]/.test(c))return "Utilisez seulement des lettres sans accent et des chiffres.";
+ var n=c.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ if(n.length<8)return "Le nouveau code doit faire au moins 8 caractères.";
+ if(n.length>40)return "Le nouveau code est trop long (40 caractères maximum).";
+ if(!/[A-Z]/.test(n)||!/[0-9]/.test(n))return "Le nouveau code doit contenir au moins une lettre et un chiffre.";
+ return ""}
+function ncm(t,ko){$("ncm").style.color=ko?"var(--warn)":"var(--g)";$("ncm").textContent=t||""}
+$("ncv").onchange=function(){var t=this.checked?"text":"password";$("nc1").type=t;$("nc2").type=t};
+["nc1","nc2"].forEach(function(id){$(id).addEventListener("input",function(){ncm("")});$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("ncs").click()})});
+$("ncs").onclick=async function(){
+ var b=this,a=$("nc1").value.trim(),c=$("nc2").value.trim();
+ if(!a){ncm("Saisissez le nouveau code.",true);return}
+ if(a!==c){ncm("Les deux codes ne sont pas identiques.",true);return}
+ var pb=verifCode(a);if(pb){ncm(pb,true);return}
+ if(!JETON){deconnecter("Saisissez d’abord votre code actuel.");return}
+ b.disabled=true;ncm("Enregistrement…");
+ try{var r=await apiPost({action:"changer_code",jeton:JETON,nouveau:a});
+  if(r.ok){JETON=a;lsSet("chezsam_jeton",a);$("nc1").value="";$("nc2").value="";$("ncv").checked=false;$("nc1").type=$("nc2").type="password";
+   ncm("Code changé. Les autres appareils devront taper le nouveau code.")}
+  else if(r.code==="jeton")deconnecter("Code manager refusé. Saisissez-le à nouveau.");
+  else ncm(r.erreur||"Le code n’a pas pu être changé.",true);
+ }catch(x){ncm("Connexion au serveur impossible. Le code n’a pas été changé.",true)}
+ finally{b.disabled=false}
+};
 $("dl").onclick=function(){
  var R=window._rows||[];if(!R.length)return;
  var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
