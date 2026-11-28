@@ -1,0 +1,17 @@
+# Identifiants et secrets : ne jamais publier (le dépôt est public)
+.clasprc.json
+.env*
+*.pem
+*.key
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+
+# Fichiers techniques
+node_modules/
+*.log
+
+# Fichiers système Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
